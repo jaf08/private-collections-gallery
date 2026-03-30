@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golnaz Shahmirzadi Photography</title>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@100;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous" />
+  <style>
+    :root {
+      --text: rgb(85, 85, 85);
+      --muted: rgb(128, 128, 128);
+      --accent: orangered;
+      --accent-dark: #d14a18;
+      --line: rgba(0, 0, 0, 0.08);
+      --overlay: rgba(57, 57, 57, 0.32);
+      --overlay-strong: rgba(57, 57, 57, 0.64);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      --grid-gap: 16px;
+      --grid-row: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #fff;
+      color: var(--text);
+      font-family: "Work Sans", sans-serif;
+    }
+
+    .page {
+      width: min(100%, 1600px);
+      margin: 0 auto;
+      padding-bottom: 48px;
+    }
+
+    .site-header {
+      text-align: center;
+      width: 100%;
+      background: #fff;
+    }
+
+    .logo-container {
+      position: relative;
+      width: 100%;
+      background-color: #fff;
+      text-align: center;
+    }
+
+    .logo-container img {
+      display: inline-block;
+      width: min(400px, calc(100vw - 40px));
+      height: auto;
+    }
+
+    .menu {
+      position: relative;
+      padding: 20px 10px;
+      text-align: center;
+    }
+
+    .site-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .site-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      font-weight: 300;
+      font-size: 15px;
+      transition: color 140ms ease;
+    }
+
+    .site-link:hover,
+    .site-link:focus-visible {
+      color: var(--accent);
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .dropdown-toggle {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 300;
+      font-size: 15px;
+      font-family: "Work Sans", sans-serif;
+      cursor: pointer;
+    }
+
+    .dropdown-toggle::after {
+      display: inline-block;
+      content: "";
+      border: solid 6px transparent;
+      border-top: solid 6px #323b40;
+      border-bottom-width: 2px;
+      margin-left: 5px;
+      transform: translateY(3px);
+    }
+
+    .dropdown:hover .dropdown-toggle,
+    .dropdown:focus-within .dropdown-toggle {
+      color: var(--accent);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 160px;
+      display: none;
+      background: #fff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+      z-index: 5;
+    }
+
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 12px;
+      color: var(--muted);
+      text-decoration: none;
+      text-align: left;
+      text-transform: uppercase;
+      font-weight: 300;
+      font-size: 14px;
+    }
+
+    .dropdown-menu a:hover,
+    .dropdown-menu a:focus-visible {
+      background: #f0f0f0;
+      color: #323b40;
+    }
+
+    .hero {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: 1fr;
+      align-items: start;
+      max-width: 1300px;
+      margin: 0 auto 24px;
+      padding: 10px 10px 0;
+    }
+
+    .hero-card,
+    .help-card,
+    .section-card {
+      border: 1px solid #f1f1f1;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card,
+    .help-card {
+      padding: 22px 24px;
+    }
+
+    .hero-card:empty,
+    .help-card:empty,
+    .section-card p:empty {
+      display: none;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      line-height: 1.1;
+      font-weight: 300;
+      color: #333;
+      text-transform: uppercase;
+    }
+
+    .subtitle,
+    .help-card p,
+    .section-card p,
+    .empty-state p {
+      margin: 0;
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 15px;
+      font-weight: 300;
+    }
+
+    .meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    code {
+      font-family: Consolas, monospace;
+      font-size: 0.92em;
+      background: rgba(31, 42, 44, 0.06);
+      border-radius: 6px;
+      padding: 2px 5px;
+    }
+
+    .gallery-shell {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 10px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .gallery-stage {
+      position: relative;
+    }
+
+    .section-card {
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-auto-rows: var(--grid-row);
+      gap: var(--grid-gap);
+      align-items: start;
+      opacity: 1;
+      transition: opacity 180ms ease;
+    }
+
+    .tile {
+      position: relative;
+      overflow: hidden;
+      background: #fff;
+      transform: translateY(16px);
+      opacity: 0;
+      animation: rise 0.6s ease forwards;
+    }
+
+    .tile.is-loading {
+      background: linear-gradient(90deg, rgba(223, 223, 223, 0.65) 25%, rgba(246, 246, 246, 0.96) 37%, rgba(223, 223, 223, 0.65) 63%);
+      background-size: 400% 100%;
+      animation: rise 0.6s ease forwards, shimmer 1.3s ease-in-out infinite;
+    }
+
+    .tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, var(--overlay) 0%, var(--overlay-strong) 100%);
+      opacity: 0;
+      transition: opacity 180ms ease, transform 180ms ease;
+      pointer-events: none;
+      transform: scale(1.02);
+    }
+
+    .tile:hover::after,
+    .tile:focus-within::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .tile.is-loading::after {
+      opacity: 0;
+    }
+
+    .tile img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      background: #f4f4f4;
+      cursor: zoom-in;
+      opacity: 0;
+      transition: opacity 180ms ease;
+    }
+
+    .tile.is-loaded img {
+      opacity: 1;
+    }
+
+    .tile-bar {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      padding: 12px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 180ms ease, transform 180ms ease;
+      z-index: 1;
+    }
+
+    .tile:hover .tile-bar,
+    .tile:focus-within .tile-bar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .actions {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    button {
+      border: 0;
+      padding: 10px 14px;
+      cursor: pointer;
+      font: inherit;
+      font-family: "Work Sans", sans-serif;
+      font-size: 13px;
+      text-transform: uppercase;
+      transition: background 120ms ease, color 120ms ease, opacity 120ms ease;
+    }
+
+    .button-primary {
+      background: var(--accent);
+      color: #fff8f0;
+    }
+
+    .button-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .button-secondary {
+      background: rgba(255, 255, 255, 0.92);
+      color: #333;
+    }
+
+    .button-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(8px);
+    }
+
+    .icon-button {
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      font-size: 13px;
+      border-radius: 999px;
+    }
+
+    .icon-button i {
+      pointer-events: none;
+    }
+
+    .download-all-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      font-weight: 300;
+      font-size: 14px;
+      transition: color 140ms ease;
+      white-space: nowrap;
+    }
+
+    .download-all-link:hover,
+    .download-all-link:focus-visible {
+      color: var(--accent);
+    }
+
+    .empty-state {
+      border: 1px dashed var(--line);
+      padding: 28px;
+      background: #fff;
+    }
+
+    .empty-state h2 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      font-weight: 300;
+      text-transform: uppercase;
+      color: #333;
+    }
+
+    .lightbox[hidden] {
+      display: none;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(17, 16, 14, 0.78);
+      backdrop-filter: blur(10px);
+    }
+
+    .lightbox-panel {
+      width: min(1100px, 100%);
+      max-height: calc(100vh - 36px);
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lightbox-title {
+      font-size: 1rem;
+      font-family: "Work Sans", sans-serif;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .lightbox-content {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      overflow: auto;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: calc(100vh - 150px);
+      box-shadow: var(--shadow);
+      transition: opacity 140ms ease;
+    }
+
+    .lightbox-content img.is-loading {
+      opacity: 0.2;
+    }
+
+    .lightbox-loader {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 140ms ease;
+    }
+
+    .lightbox-loader.is-visible {
+      opacity: 1;
+    }
+
+    .lightbox-loader-card {
+      position: relative;
+      width: min(72vw, 720px);
+      height: min(68vh, 720px);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: var(--shadow);
+    }
+
+    .lightbox-loader-media {
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      background: linear-gradient(90deg, rgba(223, 223, 223, 0.65) 25%, rgba(246, 246, 246, 0.96) 37%, rgba(223, 223, 223, 0.65) 63%);
+      background-size: 400% 100%;
+      animation: shimmer 1.3s ease-in-out infinite;
+    }
+
+    .lightbox-loader-card::after {
+      content: "";
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 2px solid rgba(0, 0, 0, 0.12);
+      border-top-color: var(--accent);
+      animation: spin 0.8s linear infinite;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #333;
+      box-shadow: var(--shadow);
+      z-index: 1;
+    }
+
+    .lightbox-nav-prev {
+      left: 18px;
+    }
+
+    .lightbox-nav-next {
+      right: 18px;
+    }
+
+    .lightbox-nav[disabled] {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .contact-card {
+      position: relative;
+      text-align: center;
+      display: block;
+      width: 100%;
+      max-width: 300px;
+      margin: 30px auto 10px;
+      padding: 20px;
+      background: white;
+    }
+
+    .contact-card a {
+      display: inline-block;
+      text-decoration: none;
+      color: #333;
+      padding: 13px 15px;
+    }
+
+    .contact-card img {
+      width: 30px;
+      height: 30px;
+    }
+
+    footer {
+      text-align: center;
+      font-weight: 300;
+      font-family: "Work Sans", sans-serif;
+      font-size: 12px;
+      color: var(--text);
+      white-space: pre-wrap;
+      margin: 20px;
+    }
+
+    @keyframes rise {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 100% 0;
+      }
+
+      100% {
+        background-position: 0 0;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .menu {
+        padding: 14px 14px 18px;
+      }
+
+      .site-links {
+        gap: 12px 16px;
+      }
+
+      .site-link {
+        font-size: 13px;
+      }
+
+      .dropdown-toggle {
+        font-size: 13px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        margin-bottom: 18px;
+      }
+
+      .page {
+        width: 100%;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .gallery-stage {
+      }
+
+      .section-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .tile-bar {
+        opacity: 1;
+        transform: translateY(0);
+        padding: 10px;
+      }
+
+      .icon-button {
+        width: 34px;
+        height: 34px;
+        font-size: 12px;
+      }
+
+      .lightbox {
+        padding: 8px;
+      }
+
+      .lightbox-panel {
+        max-height: calc(100vh - 16px);
+      }
+
+      .lightbox-bar {
+        padding: 12px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .lightbox-title {
+        white-space: normal;
+      }
+
+      .lightbox-content {
+        padding: 12px 44px;
+      }
+
+      .lightbox-content img {
+        max-height: calc(100vh - 210px);
+      }
+
+      .lightbox-loader-card::after {
+        width: 30px;
+        height: 30px;
+      }
+
+      .lightbox-nav {
+        width: 36px;
+        height: 36px;
+      }
+
+      .lightbox-nav-prev {
+        left: 6px;
+      }
+
+      .lightbox-nav-next {
+        right: 6px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-card,
+      .help-card,
+      .section-card {
+        box-shadow: none;
+      }
+
+      .hero-card,
+      .help-card {
+        padding: 18px;
+      }
+
+      .gallery-shell {
+        gap: 12px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="site-header">
+      <div class="logo-container">
+        <a id="logo-link" href="../index.html" aria-label="Visit main website">
+          <img id="logo-image" src="../images/logo.jpg" alt="Golnaz Shahmirzadi Photography" />
+        </a>
+      </div>
+      <div class="menu">
+        <nav id="site-links" class="site-links" aria-label="Site links"></nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h1 id="gallery-title">Private Client Gallery</h1>
+        <div class="meta">
+          <span class="pill">Private collection</span>
+          <span class="pill">Mosaic layout</span>
+          <span class="pill">Lightbox view</span>
+          <span class="pill">Download access</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-shell">
+      <section class="section-card">
+        <a id="download-all-link" class="download-all-link" href="#" hidden>
+          <i class="fas fa-download" aria-hidden="true"></i>
+          <span>Download All</span>
+        </a>
+      </section>
+      <div class="gallery-stage">
+        <section id="gallery" class="gallery" aria-live="polite"></section>
+      </div>
+    </section>
+  </main>
+
+  <div class="contact-card">
+    <a id="instagram-link" href="http://instagram.com/golnazsh?ref=badge" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img id="instagram-image" src="../images/instagram.png" alt="Instagram" />
+    </a>
+  </div>
+
+  <footer id="footer">
+    <div>Copyright © 2011-2020 Golnaz Shahmirzadi. All Rights Reserved</div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <div class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <div class="lightbox-bar">
+        <div id="lightbox-title" class="lightbox-title"></div>
+        <div class="actions">
+          <button id="lightbox-prev" class="button-secondary" type="button" aria-label="Previous image">Prev</button>
+          <button id="lightbox-next" class="button-secondary" type="button" aria-label="Next image">Next</button>
+          <button id="lightbox-download" class="button-primary" type="button">Download</button>
+          <button id="lightbox-close" class="button-secondary" type="button">Close</button>
+        </div>
+      </div>
+      <div class="lightbox-content">
+        <button id="lightbox-prev-floating" class="lightbox-nav lightbox-nav-prev" type="button" aria-label="Previous image">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </button>
+        <div id="lightbox-loader" class="lightbox-loader" aria-hidden="true">
+          <div class="lightbox-loader-card">
+            <div class="lightbox-loader-media"></div>
+          </div>
+        </div>
+        <img id="lightbox-image" alt="" />
+        <button id="lightbox-next-floating" class="lightbox-nav lightbox-nav-next" type="button" aria-label="Next image">
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="gallery-data.js"></script>
+  <script>
+    const SITE_CONFIG = {
+      logoHref: "../index.html",
+      logoSrc: "../images/logo.jpg",
+      mainGalleryPhotosetId: "72177720314829939",
+      instagramHref: "http://instagram.com/golnazsh?ref=badge",
+      instagramSrc: "../images/instagram.png",
+      links: [
+        { label: "Home", href: "../index.html" },
+        { label: "Main Gallery", href: "../gallery.html", photosetId: "72177720314829939" },
+        {
+          label: "About",
+          children: [
+            { label: "Bio", href: "../about.html" },
+            { label: "Blog", href: "../blog.html" }
+          ]
+        },
+        { label: "Contact", href: "../contact.html" },
+        { label: "Events", href: "../events.html" }
+      ],
+      footerText: "Copyright © 2011-2020 Golnaz Shahmirzadi. All Rights Reserved",
+      helpText: ""
+    };
+
+    const gallery = document.getElementById("gallery");
+    const siteLinks = document.getElementById("site-links");
+    const logoLink = document.getElementById("logo-link");
+    const logoImage = document.getElementById("logo-image");
+    const instagramLink = document.getElementById("instagram-link");
+    const instagramImage = document.getElementById("instagram-image");
+    const footer = document.getElementById("footer");
+    const galleryTitle = document.getElementById("gallery-title");
+    const downloadAllLink = document.getElementById("download-all-link");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxLoader = document.getElementById("lightbox-loader");
+    const lightboxImage = document.getElementById("lightbox-image");
+    const lightboxTitle = document.getElementById("lightbox-title");
+    const lightboxClose = document.getElementById("lightbox-close");
+    const lightboxPrev = document.getElementById("lightbox-prev");
+    const lightboxNext = document.getElementById("lightbox-next");
+    const lightboxPrevFloating = document.getElementById("lightbox-prev-floating");
+    const lightboxNextFloating = document.getElementById("lightbox-next-floating");
+    const lightboxDownload = document.getElementById("lightbox-download");
+    const galleryData = window.GALLERY_DATA || { images: [], generatedAt: null, sourceFiles: [] };
+    const normalizedImages = normalizeImages(galleryData.images || []);
+    const eagerTileCount = 16;
+
+    let activeImage = null;
+    let activeIndex = -1;
+    let lightboxRequestId = 0;
+
+    applySiteConfig();
+    renderSiteLinks();
+
+    if (!normalizedImages.length) {
+      gallery.innerHTML = `
+        <div class="empty-state">
+          <h2>Generate gallery data</h2>
+          <p>
+            Place your traced Dropbox payload files in this folder and run <code>node generate-gallery-data.mjs</code>.
+            The script will create <code>gallery-data.js</code>, and the gallery will render automatically on refresh.
+          </p>
+        </div>
+      `;
+    } else {
+      renderGallery(normalizedImages);
+      window.addEventListener("resize", resizeAllTiles);
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (lightbox.hidden) return;
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowLeft") showAdjacentImage(-1);
+      if (event.key === "ArrowRight") showAdjacentImage(1);
+    });
+    lightboxDownload.addEventListener("click", () => {
+      if (activeImage) downloadImage(activeImage.downloadSrc, activeImage.title);
+    });
+    lightboxPrev.addEventListener("click", () => showAdjacentImage(-1));
+    lightboxNext.addEventListener("click", () => showAdjacentImage(1));
+    lightboxPrevFloating.addEventListener("click", () => showAdjacentImage(-1));
+    lightboxNextFloating.addEventListener("click", () => showAdjacentImage(1));
+
+    function applySiteConfig() {
+      if (SITE_CONFIG.logoHref) logoLink.href = SITE_CONFIG.logoHref;
+      if (SITE_CONFIG.logoSrc) logoImage.src = SITE_CONFIG.logoSrc;
+      if (SITE_CONFIG.instagramHref) instagramLink.href = SITE_CONFIG.instagramHref;
+      if (SITE_CONFIG.instagramSrc) instagramImage.src = SITE_CONFIG.instagramSrc;
+      if (SITE_CONFIG.footerText) footer.textContent = SITE_CONFIG.footerText;
+      if (galleryData.title) galleryTitle.textContent = galleryData.title;
+      if (galleryData.downloadAllUrl) {
+        downloadAllLink.href = galleryData.downloadAllUrl;
+        downloadAllLink.hidden = false;
+      }
+    }
+
+    function renderSiteLinks() {
+      siteLinks.innerHTML = "";
+
+      SITE_CONFIG.links.forEach((item) => {
+        if (Array.isArray(item.children) && item.children.length) {
+          const wrapper = document.createElement("div");
+          wrapper.className = "dropdown nav-item";
+
+          const toggle = document.createElement("button");
+          toggle.className = "dropdown-toggle";
+          toggle.type = "button";
+          toggle.textContent = item.label;
+
+          const menu = document.createElement("div");
+          menu.className = "dropdown-menu";
+
+          item.children.forEach((child) => {
+            const childLink = document.createElement("a");
+            childLink.href = child.href;
+            childLink.textContent = child.label;
+            menu.append(childLink);
+          });
+
+          wrapper.append(toggle, menu);
+          siteLinks.append(wrapper);
+          return;
+        }
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "nav-item";
+
+        const anchor = document.createElement("a");
+        anchor.className = "site-link";
+        anchor.href = item.href;
+        anchor.textContent = item.label;
+        if (item.photosetId) {
+          anchor.addEventListener("click", () => {
+            localStorage.setItem("photosetId", item.photosetId);
+          });
+        }
+        wrapper.append(anchor);
+        siteLinks.append(wrapper);
+      });
+    }
+
+    function renderGallery(images) {
+      gallery.innerHTML = "";
+
+      images.forEach((item, index) => {
+        const tile = document.createElement("article");
+        tile.className = "tile is-loading";
+        tile.style.animationDelay = `${Math.min(index * 45, 380)}ms`;
+
+        const img = document.createElement("img");
+        img.src = item.thumbnailSrc || item.displaySrc || item.downloadSrc;
+        if (item.srcSet) img.srcset = item.srcSet;
+        if (item.sizes) img.sizes = item.sizes;
+        img.alt = item.title;
+        img.loading = index < eagerTileCount ? "eager" : "lazy";
+        img.decoding = "async";
+
+        img.addEventListener("load", () => {
+          tile.classList.remove("is-loading");
+          tile.classList.add("is-loaded");
+          resizeTile(tile);
+        });
+        img.addEventListener("error", () => {
+          tile.classList.remove("is-loading");
+          tile.innerHTML = `
+            <div class="empty-state" style="margin: 0; border: 0; min-height: 180px; display: grid; place-items: center;">
+              <p>Could not load: ${escapeHtml(item.title)}</p>
+            </div>
+          `;
+          resizeTile(tile);
+        });
+        img.addEventListener("click", () => openLightbox(item, index));
+
+        const bar = document.createElement("div");
+        bar.className = "tile-bar";
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const zoomButton = document.createElement("button");
+        zoomButton.className = "button-ghost icon-button";
+        zoomButton.type = "button";
+        zoomButton.setAttribute("aria-label", `Zoom ${item.title}`);
+        zoomButton.title = `Zoom ${item.title}`;
+        zoomButton.innerHTML = '<i class="fas fa-search-plus" aria-hidden="true"></i>';
+        zoomButton.addEventListener("click", () => openLightbox(item, index));
+
+        const downloadButton = document.createElement("button");
+        downloadButton.className = "button-secondary icon-button";
+        downloadButton.type = "button";
+        downloadButton.setAttribute("aria-label", `Download ${item.title}`);
+        downloadButton.title = `Download ${item.title}`;
+        downloadButton.innerHTML = '<i class="fas fa-download" aria-hidden="true"></i>';
+        downloadButton.addEventListener("click", () => downloadImage(item.downloadSrc, item.title));
+
+        actions.append(zoomButton, downloadButton);
+        bar.append(actions);
+        tile.append(img, bar);
+        gallery.append(tile);
+      });
+    }
+
+    function resizeAllTiles() {
+      document.querySelectorAll(".tile").forEach((tile) => resizeTile(tile));
+    }
+
+    function resizeTile(tile) {
+      if (!tile || !tile.parentElement) return;
+      const grid = tile.parentElement;
+      const rowGap = parseInt(getComputedStyle(grid).getPropertyValue("gap"), 10);
+      const rowHeight = parseInt(getComputedStyle(grid).getPropertyValue("grid-auto-rows"), 10);
+      const contentHeight = tile.getBoundingClientRect().height;
+      const rowSpan = Math.ceil((contentHeight + rowGap) / (rowHeight + rowGap));
+      tile.style.gridRowEnd = `span ${rowSpan}`;
+    }
+
+    function openLightbox(item, index) {
+      activeImage = item;
+      activeIndex = index;
+      renderLightboxImage();
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      activeImage = null;
+      activeIndex = -1;
+      lightbox.hidden = true;
+      lightboxRequestId += 1;
+      setLightboxLoading(false);
+      lightboxImage.src = "";
+      lightboxImage.srcset = "";
+      document.body.style.overflow = "";
+    }
+
+    function renderLightboxImage() {
+      if (!activeImage) return;
+      const requestId = ++lightboxRequestId;
+      const nextSrc = activeImage.lightboxSrc || activeImage.displaySrc || activeImage.downloadSrc;
+      setLightboxLoading(true);
+      lightboxImage.alt = activeImage.title;
+      lightboxTitle.textContent = activeImage.title;
+
+      const nextImage = new Image();
+      nextImage.onload = () => {
+        if (requestId !== lightboxRequestId) return;
+        lightboxImage.src = nextSrc;
+        setLightboxLoading(false);
+      };
+      nextImage.onerror = () => {
+        if (requestId !== lightboxRequestId) return;
+        lightboxImage.src = nextSrc;
+        setLightboxLoading(false);
+      };
+      nextImage.src = nextSrc;
+
+      const atStart = activeIndex <= 0;
+      const atEnd = activeIndex >= normalizedImages.length - 1;
+      lightboxPrev.disabled = atStart;
+      lightboxPrevFloating.disabled = atStart;
+      lightboxNext.disabled = atEnd;
+      lightboxNextFloating.disabled = atEnd;
+    }
+
+    function showAdjacentImage(direction) {
+      if (activeIndex < 0) return;
+      const nextIndex = activeIndex + direction;
+      if (nextIndex < 0 || nextIndex >= normalizedImages.length) return;
+      activeIndex = nextIndex;
+      activeImage = normalizedImages[nextIndex];
+      renderLightboxImage();
+    }
+
+    function setLightboxLoading(isLoading) {
+      lightboxLoader.classList.toggle("is-visible", isLoading);
+      lightboxImage.classList.toggle("is-loading", isLoading);
+    }
+
+    function normalizeImages(images) {
+      const seen = new Set();
+
+      return images
+        .filter((item) => item && (item.displaySrc || item.downloadSrc || item.url))
+        .map((item, index) => {
+          const downloadSrc = item.downloadSrc || toDropboxRawUrl(item.shareUrl || item.url || item.displaySrc);
+          const displaySrc = item.displaySrc || item.thumbnailSrc || downloadSrc;
+          const lightboxSrc = item.lightboxSrc || displaySrc;
+          return {
+            id: item.id ?? index,
+            title: item.title || fileNameFromUrl(downloadSrc) || `Image ${index + 1}`,
+            width: item.width || null,
+            height: item.height || null,
+            srcSet: item.srcSet || "",
+            sizes: item.sizes || "(max-width: 860px) 50vw, 25vw",
+            shareUrl: item.shareUrl || item.url || "",
+            downloadSrc,
+            displaySrc,
+            thumbnailSrc: item.thumbnailSrc || displaySrc,
+            lightboxSrc
+          };
+        })
+        .filter((item) => {
+          const dedupeKey = [item.downloadSrc, item.title.toLowerCase()].filter(Boolean).join("|");
+          if (seen.has(dedupeKey)) return false;
+          seen.add(dedupeKey);
+          return true;
+        });
+    }
+
+    function toDropboxRawUrl(url) {
+      if (!url) return "";
+      const parsed = new URL(url, window.location.href);
+
+      if (parsed.hostname === "dl.dropboxusercontent.com") {
+        return parsed.toString();
+      }
+
+      if (parsed.hostname.endsWith("dropbox.com")) {
+        parsed.hostname = "dl.dropboxusercontent.com";
+        parsed.searchParams.delete("dl");
+        parsed.searchParams.set("raw", "1");
+      }
+
+      return parsed.toString();
+    }
+
+    async function downloadImage(url, title) {
+      const fileName = safeFileName(title, url);
+
+      try {
+        const response = await fetch(url, { mode: "cors" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const blob = await response.blob();
+        const objectUrl = URL.createObjectURL(blob);
+        triggerDownload(objectUrl, fileName);
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+      } catch {
+        triggerDownload(url, fileName);
+      }
+    }
+
+    function triggerDownload(href, fileName) {
+      const anchor = document.createElement("a");
+      anchor.href = href;
+      anchor.download = fileName;
+      anchor.rel = "noopener";
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+    }
+
+    function fileNameFromUrl(url) {
+      try {
+        const parsed = new URL(url, window.location.href);
+        const lastPart = parsed.pathname.split("/").pop() || "";
+        return decodeURIComponent(lastPart);
+      } catch {
+        return "";
+      }
+    }
+
+    function safeFileName(title, url) {
+      const fallback = fileNameFromUrl(url) || "downloaded-image";
+      const extensionMatch = fallback.match(/\.[a-zA-Z0-9]{2,5}$/);
+      const extension = extensionMatch ? extensionMatch[0] : ".jpg";
+      const base = (title || fallback)
+        .replace(/\.[a-zA-Z0-9]{2,5}$/, "")
+        .replace(/[^a-z0-9]+/gi, "-")
+        .replace(/^-+|-+$/g, "")
+        .toLowerCase();
+      return `${base || "image"}${extension}`;
+    }
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+  </script>
+</body>
+</html>
